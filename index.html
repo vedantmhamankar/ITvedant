@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BIG THREE | Anime Legends</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08090d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --gold: #e7b85b;
+    --muted: #aaa;
+}
+
+header {
+    min-height: 80px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0c0d12;
+    border-bottom: 1px solid #292a30;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,9,13,.95),
+            rgba(8,9,13,.65),
+            rgba(8,9,13,.25)
+        ),
+        url("https://images6.alphacoders.com/130/thumb-1920-1305079.jpeg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero small {
+    color: var(--gold);
+    letter-spacing: 6px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 110px);
+    line-height: 1;
+    margin: 25px 0;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 550px;
+    color: #ccc;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 16px 35px;
+    background: var(--gold);
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* INTRO SECTION */
+
+.intro {
+    text-align: center;
+    padding: 80px 10%;
+}
+
+.intro h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.intro h2 span {
+    color: var(--gold);
+}
+
+.intro p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* ANIME SECTIONS */
+
+.anime-section {
+    padding: 85px 9%;
+}
+
+.anime-section:nth-child(even) {
+    background: #101117;
+}
+
+.anime-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.anime-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.anime-image:hover {
+    transform: scale(1.02);
+}
+
+.anime-number {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.anime-content h2 {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.anime-content p {
+    color: #aaa;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.anime-details {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.detail {
+    border-left: 2px solid var(--gold);
+    padding-left: 12px;
+}
+
+.detail strong {
+    display: block;
+    font-size: 17px;
+}
+
+.detail small {
+    color: #888;
+    display: block;
+    margin-top: 5px;
+}
+
+.onepiece {
+    color: #edbb58;
+}
+
+.naruto {
+    color: #ff863e;
+}
+
+.bleach {
+    color: #8cb7ff;
+}
+
+/* CHARACTER SECTION */
+
+.characters {
+    padding: 85px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    color: var(--gold);
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.character-card {
+    background: #15161d;
+    border: 1px solid #292a30;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.character-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+}
+
+.character-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.character-info {
+    padding: 22px;
+}
+
+.character-info h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.character-info p {
+    color: #999;
+    font-size: 14px;
+}
+
+/* QUOTE SECTION */
+
+.quote {
+    padding: 100px 10%;
+    text-align: center;
+    background: linear-gradient(135deg, #17141c, #08090d);
+}
+
+.quote h2 {
+    font-size: clamp(25px, 5vw, 45px);
+    line-height: 1.5;
+}
+
+.quote span {
+    color: var(--gold);
+}
+
+.quote p {
+    color: #888;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 10%;
+    text-align: center;
+    background: #0c0d12;
+    border-top: 1px solid #292a30;
+}
+
+footer h2 {
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+    .anime-container {
+        grid-template-columns: 1fr;
+    }
+
+    .anime-image {
+        height: 350px;
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 22px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 60px 7%;
+        background-position: center;
+    }
+
+    .anime-content h2 {
+        font-size: 36px;
+    }
+
+    .character-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .character-card img {
+        height: 350px;
+    }
+
+    .anime-section,
+    .characters {
+        padding: 60px 7%;
+    }
+
+    .anime-details {
+        gap: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">
+        THE <span>BIG THREE</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#onepiece">One Piece</a>
+        <a href="#naruto">Naruto</a>
+        <a href="#bleach">Bleach</a>
+        <a href="#characters">Legends</a>
+    </nav>
+
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <small>THREE LEGENDS. ONE ERA.</small>
+
+        <h1>
+            THE <span>BIG</span><br>
+            THREE.
+        </h1>
+
+        <p>
+            Three legendary anime. Three unforgettable journeys.
+            One generation that changed the anime world forever.
+
+            Discover the legendary worlds of One Piece, Naruto
+            and Bleach.
+        </p>
+
+        <a href="#onepiece" class="hero-btn">
+            EXPLORE THE LEGENDS →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- INTRO SECTION -->
+
+<section class="intro">
+
+    <h2>THE GOLDEN <span>ERA</span></h2>
+
+    <p>
+        The Big Three refers to One Piece, Naruto and Bleach,
+        three iconic manga and anime franchises that dominated
+        the shonen anime era of the 2000s and early 2010s.
+
+        Each series created its own legacy through incredible
+        storytelling, unforgettable characters and epic battles.
+    </p>
+
+</section>
+
+<!-- ONE PIECE -->
+
+<section class="anime-section" id="onepiece">
+
+    <div class="anime-container">
+
+        <img
+            class="anime-image"
+            src="https://s1.zerochan.net/ONE.PIECE.600.4250504.jpg"
+            alt="One Piece Straw Hat Pirates"
+        >
+
+        <div class="anime-content">
+
+            <span class="anime-number">
+                01 / THE PIRATE LEGEND
+            </span>
+
+            <h2 class="onepiece">ONE PIECE</h2>
+
+            <p>
+                Set sail with Monkey D. Luffy and the Straw Hat
+                Pirates as they explore the Grand Line in search
+                of the legendary treasure known as One Piece.
+
+                Luffy dreams of becoming the King of the Pirates.
+                His journey is filled with friendship, freedom,
+                adventure and unforgettable battles.
+            </p>
+
+            <div class="anime-details">
+
+                <div class="detail">
+                    <strong>Eiichiro Oda</strong>
+                    <small>Creator</small>
+                </div>
+
+                <div class="detail">
+                    <strong>1999</strong>
+                    <small>Anime Debut</small>
+                </div>
+
+                <div class="detail">
+                    <strong>Pirates</strong>
+                    <small>Theme</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- NARUTO -->
+
+<section class="anime-section" id="naruto">
+
+    <div class="anime-container">
+
+        <div class="anime-content">
+
+            <span class="anime-number">
+                02 / THE NINJA LEGEND
+            </span>
+
+            <h2 class="naruto">NARUTO</h2>
+
+            <p>
+                Follow Naruto Uzumaki, a young ninja who dreams
+                of becoming the Hokage and earning the respect
+                of his village.
+
+                From a lonely childhood to becoming one of the
+                greatest shinobi, Naruto's journey teaches us
+                about friendship, determination and never giving up.
+            </p>
+
+            <div class="anime-details">
+
+                <div class="detail">
+                    <strong>Masashi Kishimoto</strong>
+                    <small>Creator</small>
+                </div>
+
+                <div class="detail">
+                    <strong>2002</strong>
+                    <small>Anime Debut</small>
+                </div>
+
+                <div class="detail">
+                    <strong>Ninja</strong>
+                    <small>Theme</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <img
+            class="anime-image"
+            src="https://www.anime2you.de/media/2026/09/Naruto-Visual.webp"
+            alt="Naruto anime artwork"
+        >
+
+    </div>
+
+</section>
+
+<!-- BLEACH -->
+
+<section class="anime-section" id="bleach">
+
+    <div class="anime-container">
+
+        <img
+            class="anime-image"
+            src="https://occ-0-2705-2706.1.nflxso.net/dnm/api/v6/evlCitJPPCVCry0BZlEFb5-QjKc/AAAABSpP79_pS5OLXmnIHGTSwZPRmLsBrMZZ71HfrTal1oPHZXxUdKJO9YRFTHfeEPxblJ_fYqFLLJ6vCt_-SKrSg2MTOYIk.jpg"
+            alt="Bleach anime artwork"
+        >
+
+        <div class="anime-content">
+
+            <span class="anime-number">
+                03 / THE SOUL REAPER LEGEND
+            </span>
+
+            <h2 class="bleach">BLEACH</h2>
+
+            <p>
+                Enter the supernatural world of Ichigo Kurosaki,
+                a teenager who becomes a Soul Reaper.
+
+                Armed with his Zanpakuto, Ichigo protects humans
+                from dangerous Hollows and faces powerful enemies
+                across the Soul Society and beyond.
+            </p>
+
+            <div class="anime-details">
+
+                <div class="detail">
+                    <strong>Tite Kubo</strong>
+                    <small>Creator</small>
+                </div>
+
+                <div class="detail">
+                    <strong>2004</strong>
+                    <small>Anime Debut</small>
+                </div>
+
+                <div class="detail">
+                    <strong>Soul Reapers</strong>
+                    <small>Theme</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHARACTER CARDS -->
+
+<section class="characters" id="characters">
+
+    <h2 class="section-heading">
+        THE <span>LEGENDS</span>
+    </h2>
+
+    <div class="character-grid">
+
+        <!-- LUFFY -->
+
+        <div class="character-card">
+
+            <img
+                src="https://s1.zerochan.net/ONE.PIECE.600.4250504.jpg"
+                alt="Monkey D. Luffy"
+            >
+
+            <div class="character-info">
+                <h3>Monkey D. Luffy</h3>
+                <p>Future King of the Pirates</p>
+            </div>
+
+        </div>
+
+        <!-- NARUTO -->
+
+        <div class="character-card">
+
+            <img
+                src="https://www.anime2you.de/media/2026/09/Naruto-Visual.webp"
+                alt="Naruto Uzumaki"
+            >
+
+            <div class="character-info">
+                <h3>Naruto Uzumaki</h3>
+                <p>The Seventh Hokage</p>
+            </div>
+
+        </div>
+
+        <!-- ICHIGO -->
+
+        <div class="character-card">
+
+            <img
+                src="https://occ-0-2705-2706.1.nflxso.net/dnm/api/v6/evlCitJPPCVCry0BZlEFb5-QjKc/AAAABSpP79_pS5OLXmnIHGTSwZPRmLsBrMZZ71HfrTal1oPHZXxUdKJO9YRFTHfeEPxblJ_fYqFLLJ6vCt_-SKrSg2MTOYIk.jpg"
+                alt="Ichigo Kurosaki"
+            >
+
+            <div class="character-info">
+                <h3>Ichigo Kurosaki</h3>
+                <p>The Substitute Soul Reaper</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUOTE SECTION -->
+
+<section class="quote">
+
+    <h2>
+        Three different worlds.
+        <br>
+        One unforgettable <span>legacy.</span>
+    </h2>
+
+    <p>ONE PIECE • NARUTO • BLEACH</p>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>THE BIG THREE</h2>
+
+    <p>
+        A fan-made tribute to the legendary anime generation.
+    </p>
+
+    <p style="margin-top:15px">
+        © 2026 | Anime Fan Website
+    </p>
+
+</footer>
+
+</body>
+</html>
